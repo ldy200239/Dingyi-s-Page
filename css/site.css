@@ -156,7 +156,7 @@ html[lang="en"] .lang .en, html[lang="zh"] .lang .zh { color: var(--accent); }
 }
 .stage[data-mode="image"] .stage__intro { opacity: 0; }
 .stage__now {
-  position: absolute; left: var(--gutter); right: var(--gutter); top: 54%;
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 184px;
   display: grid; gap: 10px; pointer-events: none;
   opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s;
 }
@@ -166,7 +166,7 @@ html[lang="en"] .lang .en, html[lang="zh"] .lang .zh { color: var(--accent); }
 
 .select {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: 64px;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0;
   border-top: 1px solid var(--line);
 }
 .select button {
@@ -467,7 +467,9 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
 .lightbox { position: fixed; inset: 0; z-index: 150; display: grid; grid-template-rows: 1fr auto; padding: 72px var(--gutter) 20px; background: rgba(5,8,12,.94); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
 .lightbox.open { opacity: 1; visibility: visible; transition: opacity .25s; }
 .lightbox__stage { position: relative; display: grid; place-items: center; min-height: 0; }
-.lightbox__stage img, .lightbox__stage video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox__stage img, .lightbox__stage video { max-width: 100%; max-height: 100%; max-height: calc(100svh - 160px); object-fit: contain; }
+.lightbox__stage.is-tall { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.lightbox__stage.is-tall img { display: block; margin: 0 auto; max-height: none; }
 .lightbox__stage iframe { width: min(100%, calc((100svh - 160px) * 16 / 9)); aspect-ratio: 16 / 9; border: 0; background: #000; }
 .lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; }
 .lightbox__cap { color: var(--dim); font-size: 15px; }
@@ -482,7 +484,7 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
 
 /* ============ Responsive ============ */
 @media (max-width: 980px) {
-  .select { grid-template-columns: repeat(5, minmax(150px, 1fr)); overflow-x: auto; scrollbar-width: none; bottom: 58px; }
+  .select { grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; scrollbar-width: none; bottom: 58px; }
   .select::-webkit-scrollbar { display: none; }
   .cores { grid-template-columns: 1fr; }
   .cores__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -504,7 +506,7 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
   .hud nav a, .hud nav button { padding: 0 8px; }
   .back .key { display: none !important; }
   .stage__intro { top: 58%; }
-  .stage__now { top: 44%; }
+  .stage__now { bottom: 172px; }
   .stage__keys .grp { display: none; }
   .p-hero__body { grid-template-columns: 1fr; }
   .meta { grid-template-columns: auto 1fr; }
@@ -532,3 +534,30 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
   .index__head { flex-direction: column; align-items: start; }
 }
 @media (min-width: 761px) { .floor-m-list { display: none; } }
+
+/* ---------- Stills to Cinema ---------- */
+.tvc-panel { width: min(64vw, 1000px); }
+.tvc-panel .frame { aspect-ratio: 16 / 9; }
+.tvc-eq { display: grid; grid-template-columns: 1fr auto 1fr auto 2.2fr; gap: clamp(10px, 1.6vw, 20px); align-items: center; }
+.tvc-eq figure { margin: 0; display: grid; gap: 10px; }
+.tvc-eq .frame { aspect-ratio: 16 / 9; }
+.tvc-eq figcaption { font-size: 13px; color: var(--dim); }
+.tvc-eq__out figcaption { color: var(--accent); }
+.tvc-eq__op { font-family: var(--f-pixel); font-size: clamp(22px, 2.6vw, 36px); color: var(--accent); padding-bottom: 24px; }
+.tvc-poster { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.tvc-poster > .frame { aspect-ratio: 9 / 16; max-height: 88svh; justify-self: center; width: 100%; max-width: 560px; }
+.tvc-poster__text { display: grid; gap: clamp(24px, 3vw, 40px); align-content: start; }
+.tvc-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+.tvc-rules li { display: grid; gap: 4px; padding-top: 12px; border-top: 2px solid var(--accent); }
+.tvc-rules span { color: var(--dim); font-size: 14px; line-height: 1.4; }
+.tvc-make { align-items: center; }
+.tvc-make > .frame { aspect-ratio: 1200 / 1692; max-height: 80svh; width: auto; justify-self: center; }
+.tvc-made { grid-template-columns: auto 1fr; }
+@media (max-width: 760px) {
+  .tvc-panel { width: 100%; }
+  .tvc-eq { grid-template-columns: 1fr auto 1fr; }
+  .tvc-eq__out { grid-column: 1 / -1; }
+  .tvc-eq__op:nth-of-type(2) { display: none; }
+  .tvc-poster, .tvc-rules { grid-template-columns: 1fr; }
+  .tvc-make > .frame { width: 100%; max-height: none; }
+}

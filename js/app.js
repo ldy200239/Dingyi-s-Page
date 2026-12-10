@@ -119,12 +119,24 @@
   function lbRender() {
     const it = lbItems[lbIndex];
     lbStage.innerHTML = "";
+    lbStage.classList.remove("is-tall");
+    lbStage.removeAttribute("data-lenis-prevent");
+    lbStage.scrollTop = 0;
     if (it.type === "yt") {
       lbStage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${it.id}?autoplay=1&rel=0" title="${it.title || "Video"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     } else if (it.type === "video") {
       lbStage.innerHTML = `<video src="${it.src}" ${it.poster ? `poster="${it.poster}"` : ""} controls autoplay playsinline></video>`;
     } else {
       lbStage.innerHTML = `<img src="${it.src}" alt="">`;
+      // tall images (posters) keep their size and scroll inside the viewer
+      const im = $("img", lbStage);
+      const fit = () => {
+        if (im.naturalHeight > im.naturalWidth * 1.3) {
+          lbStage.classList.add("is-tall");
+          lbStage.setAttribute("data-lenis-prevent", "");
+        }
+      };
+      im.complete && im.naturalWidth ? fit() : im.addEventListener("load", fit, { once: true });
     }
     lbCap.innerHTML = it.cap ? t(it.cap) : (it.type === "yt" ? `<a href="https://youtu.be/${it.id}" target="_blank" rel="noopener">${t({ en: "Video not loading? Open it on YouTube", zh: "视频打不开？在 YouTube 上观看" })}</a>` : "");
     lbNav.hidden = lbItems.length < 2;
@@ -278,7 +290,7 @@
       <section class="section wrap" id="works">
         <div class="index__head">
           <h2 class="h2">${t({ en: "All stages", zh: "全部关卡" })}</h2>
-          <p>${t({ en: "Two games, two films and one interface, newest first.", zh: "两款游戏、两部影像、一个交互设计，按时间由新到旧。" })}</p>
+          <p>${t({ en: "Two games, two films, one interface and one ad campaign.", zh: "两款游戏、两部影像、一个交互设计，还有一支广告片。" })}</p>
         </div>
         <div class="rows">
           ${P.map((p, i) => `
@@ -386,7 +398,7 @@
     function runAttract(step) {
       if (!attract) return;
       // name → each stage → name …
-      const seq = [-1, 0, 1, 2, 3, 4];
+      const seq = [-1].concat(P.map((_, j) => j));
       const i = seq[step % seq.length];
       attractStep = step;
       choose(i, false);
@@ -1033,9 +1045,107 @@
   }
 
   /* =========================================================
+     STILLS TO CINEMA (TVC + poster)
+     ========================================================= */
+  function tvc() {
+    const p = P[idx("stills-to-cinema")], V = S.tvc;
+    const watch = (solid) => `<button class="btn ${solid ? "btn--solid" : ""}" data-video="${V.film}" data-poster="${V.filmPoster}" data-cursor="play">${I.play}${t({ en: "Watch the 30s film", zh: "观看 30 秒成片" })}</button>`;
+    app.innerHTML = `
+      <section class="p-hero">
+        <div class="p-hero__media"><video data-auto muted loop playsinline preload="auto" poster="${V.loopPoster}" aria-hidden="true"><source src="${V.loop}" type="video/mp4"></video></div>
+        ${heroBody(p, watch(true) + `<button class="btn" data-zoom="${V.poster}" data-cursor="zoom">${t({ en: "See the poster", zh: "查看海报" })}</button>`)}
+      </section>
+
+      <section class="section wrap">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "Sell the picture first", zh: "先让画面打动人" })}</h2>
+          <p>${t({ en: "The audience is short-video creators and small brand owners who have a few product photos and no shoot budget. So the film opens as a real perfume ad. Only at 18 seconds does it ask: what if a still could move like this?", zh: "目标受众是只有几张产品图、没有预算拍片的短视频创作者和小品牌主理人。所以片子一开始就是一支完整的香水广告，到第 18 秒才抛出问题：如果一张静图也能这样动起来呢？" })}</p>
+        </div>
+        <div class="stats">${V.beats.map((b) => `<div><b>${b.n}</b><span>${t(b.t)}</span></div>`).join("")}</div>
+      </section>
+
+      <section class="hscroll" aria-label="Keyframes">
+        <div class="hscroll__track">
+          <div class="hscroll__intro">
+            <h2 class="h2">${t({ en: "Nine stills, one chain", zh: "九张静图，一条链" })}</h2>
+            <p class="dim" style="margin:0;max-width:30ch">${t({ en: "The hook was planned as keyframes. Every shot is generated between two of them, so the last frame of one shot is the first frame of the next.", zh: "Hook 先设计成关键帧，每个镜头都在两张关键帧之间生成，所以上一个镜头的尾帧就是下一个镜头的首帧。" })}</p>
+            <span class="pix" style="color:var(--accent)"><span class="hs-count">01</span> / ${String(V.keys.length).padStart(2, "0")}</span>
+          </div>
+          ${V.keys.map((k, i) => `
+            <figure class="hscroll__panel tvc-panel" style="margin:0">
+              <button class="frame" data-zoom="${k.img}" data-group="tvck"${capAttr(k.t)} data-cursor="zoom" aria-label="${k.t.en}">${img(k.img, k.t.en)}</button>
+              <figcaption class="cap"><span class="pix">K${i}</span><b>${t(k.t)}</b><span>${t(k.d)}</span></figcaption>
+            </figure>`).join("")}
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "Two stills in, one shot out", zh: "两张静图进，一个镜头出" })}</h2>
+          <p>${t({ en: "The demo reuses K5 and K6, frames the viewer has just watched. Dreamina fills the motion between them with no prompt at all, so the feature explains itself.", zh: "功能演示用的正是观众刚看过的 K5 和 K6。Dreamina 不需要任何提示词，就补出了两帧之间的动作，功能不用多解释。" })}</p>
+        </div>
+        <div class="tvc-eq">
+          <figure><button class="frame" data-zoom="assets/tvc/k5.webp" data-group="tvce" data-cursor="zoom" aria-label="First frame">${img("assets/tvc/k5.webp", "First frame")}</button><figcaption class="pix">${t({ en: "First frame", zh: "首帧" })}</figcaption></figure>
+          <span class="tvc-eq__op" aria-hidden="true">+</span>
+          <figure><button class="frame" data-zoom="assets/tvc/k6.webp" data-group="tvce" data-cursor="zoom" aria-label="Last frame">${img("assets/tvc/k6.webp", "Last frame")}</button><figcaption class="pix">${t({ en: "Last frame", zh: "尾帧" })}</figcaption></figure>
+          <span class="tvc-eq__op" aria-hidden="true">=</span>
+          <figure class="tvc-eq__out"><div class="frame"><video data-auto muted loop playsinline preload="none" aria-label="Dreamina demo and result"><source src="${V.feature}" type="video/mp4"></video></div><figcaption class="pix">${t({ en: "Demo and Dreamina result, 20–30s", zh: "功能演示与 Dreamina 生成结果，20–30 秒" })}</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="tvc-poster">
+          <button class="frame" data-zoom="${V.poster}" data-cursor="zoom" aria-label="Poster">${img(V.poster, "Poster: Turn stills into cinema")}</button>
+          <div class="tvc-poster__text">
+            <div class="block-head" style="margin-bottom:0">
+              <span class="pix" style="color:var(--accent)">${t({ en: "Poster, 9:16", zh: "海报，9:16" })}</span>
+              <h2 class="h2">${t({ en: "Same face, same light, one word", zh: "同一张脸，同一束光，一个词" })}</h2>
+              <p>${t({ en: "The spray frame fills the poster and CINEMA sits right on it. A strip at the bottom repeats the film's idea in one line: first frame + last frame = Dreamina video, using the real generated result.", zh: "喷香那一帧铺满画面，CINEMA 直接压在人物上。底部一条小图把影片的逻辑浓缩成一行：首帧 + 尾帧 = Dreamina 视频，用的是真实生成结果的截图。" })}</p>
+            </div>
+            <ul class="tvc-rules">${V.rules.map((r) => `<li><b>${t(r.t)}</b><span>${t(r.d)}</span></li>`).join("")}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="process tvc-make">
+          <button class="frame" data-zoom="${V.character}" data-cursor="zoom" aria-label="Character sheet">${img(V.character, "Character sheet")}</button>
+          <div class="tvc-poster__text">
+            <div class="block-head" style="margin-bottom:0">
+              <h2 class="h2">${t({ en: "What was generated where", zh: "哪些是生成的，在哪里生成" })}</h2>
+              <p>${t({ en: "A character sheet kept the model consistent across every keyframe. The film never claims the hook was made in Dreamina; the feature is shown only through the real recording and its real output.", zh: "人物设定图保证了每张关键帧里的人物一致。片中没有声称 Hook 是用 Dreamina 做的，功能只通过真实录屏和真实生成结果来展示。" })}</p>
+            </div>
+            <dl class="meta tvc-made">${V.made.map((m) => `<dt>${t(m.k)}</dt><dd>${t(m.v)}</dd>`).join("")}</dl>
+            <p class="dim" style="margin:0;font-size:13px">${t({ en: "Spec work for a take-home test. Not commissioned by the perfume brand or by Dreamina.", zh: "笔试作品，并非香水品牌或 Dreamina 官方委托。" })}</p>
+          </div>
+        </div>
+        <div style="margin-top:40px">${watch(true)}</div>
+      </section>
+      ${nextBlock(p)}`;
+    autoVideos(app);
+    bindZoom(app);
+
+    const sec = $(".hscroll"), track = $(".hscroll__track", sec), count = $(".hs-count", sec);
+    const n = V.keys.length;
+    ctx.add(() => {
+      const mm = gsap.matchMedia(); onCleanup(() => mm.revert());
+      mm.add("(min-width: 761px)", () => {
+        const dist = () => track.scrollWidth - innerWidth;
+        gsap.to(track, {
+          x: () => -dist(), ease: "none",
+          scrollTrigger: {
+            trigger: sec, pin: true, scrub: 0.8, start: "top top", end: () => "+=" + dist(), invalidateOnRefresh: true,
+            onUpdate: (self) => { count.textContent = num(Math.min(n - 1, Math.floor(self.progress * n * 0.999))); }
+          }
+        });
+      });
+    });
+  }
+
+  /* =========================================================
      Router
      ========================================================= */
-  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero };
+  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero, "stills-to-cinema": tvc };
   let firstLoad = true;
   let busy = false, queued = null, pendingScroll = null;
 

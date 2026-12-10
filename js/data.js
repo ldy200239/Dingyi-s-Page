@@ -110,8 +110,67 @@ window.SITE = {
       cover: "assets/aero/card.webp",
       pixel: "assets/aero/cover.webp",
       peek: ["assets/aero/hifi.webp", "assets/aero/lofi.webp", "assets/aero/paper.webp"]
+    },
+    {
+      id: "stills-to-cinema",
+      title: "Stills to Cinema",
+      native: "图生视频推广 TVC",
+      accent: "#e0b062",
+      kind: { en: "AI ad film & poster", zh: "AI 广告片与海报" },
+      line: {
+        en: "A 30-second spot for an image-to-video tool: a perfume ad first, then the two stills it came from.",
+        zh: "一支 30 秒的图生视频功能推广片：先看一支香水广告，再揭晓它只需要两张静图。"
+      },
+      meta: [
+        { k: { en: "Role", zh: "职责" }, v: { en: "Solo: concept, script, AI generation, edit, poster", zh: "独立完成：创意、脚本、AI 生成、剪辑、海报" } },
+        { k: { en: "Tools", zh: "工具" }, v: { en: "Dreamina (Seedance 1.5 Pro), PopReels, DaVinci Resolve", zh: "Dreamina（Seedance 1.5 Pro）、PopReels、DaVinci Resolve" } },
+        { k: { en: "Format", zh: "规格" }, v: { en: "30s 16:9 film + 9:16 poster", zh: "30 秒 16:9 成片 + 9:16 海报" } },
+        { k: { en: "Context", zh: "背景" }, v: { en: "Take-home test, Dec 2026", zh: "笔试作品，2026 年 12 月" } }
+      ],
+      cover: "assets/tvc/card.webp",
+      pixel: "assets/tvc/card.webp",
+      peek: ["assets/tvc/k2b.webp", "assets/tvc/k4.webp", "assets/tvc/poster.webp"]
     }
   ],
+
+  /* ---------- Stills to Cinema (TVC + poster) ---------- */
+  tvc: {
+    film: "assets/tvc/film.mp4",
+    filmPoster: "assets/tvc/film_poster.webp",
+    loop: "assets/tvc/hook_loop.mp4",
+    loopPoster: "assets/tvc/hook_poster.webp",
+    feature: "assets/tvc/feature.mp4",
+    poster: "assets/tvc/poster.webp",
+    character: "assets/tvc/character.webp",
+    beats: [
+      { n: "0–20s", t: { en: "Hook: a perfume ad, six shots, no product pitch yet", zh: "Hook：一支香水广告，六个镜头，先不讲功能" } },
+      { n: "20–27s", t: { en: "Demo: upload two frames, pick the model, generate", zh: "功能演示：上传首尾帧，选模型，生成" } },
+      { n: "27–30s", t: { en: "Payoff: still vs. video, side by side, then the CTA", zh: "收尾：静图与视频左右对照，再落版" } }
+    ],
+    keys: [
+      { img: "assets/tvc/k0.webp", t: { en: "Dark open", zh: "暗场" }, d: { en: "K1 pulled down to black, so the light can rise.", zh: "把 K1 压暗得到，让光从黑里亮起来。" } },
+      { img: "assets/tvc/k1.webp", t: { en: "Reveal", zh: "亮起" }, d: { en: "Warm backlight, velvet, the bottle and her profile.", zh: "暖色逆光、丝绒、瓶子和她的侧脸。" } },
+      { img: "assets/tvc/k2a.webp", t: { en: "Macro in", zh: "推近" }, d: { en: "Light slides across the glass.", zh: "光在玻璃瓶身上流动。" } },
+      { img: "assets/tvc/k2b.webp", t: { en: "Macro out", zh: "拉出" }, d: { en: "Same lens, later in the move.", zh: "同一个镜头的后半段。" } },
+      { img: "assets/tvc/k3.webp", t: { en: "She looks down", zh: "低头" }, d: { en: "Back to the wide frame, eyes on the bottle.", zh: "回到全景，视线落在瓶子上。" } },
+      { img: "assets/tvc/k4.webp", t: { en: "Cap off", zh: "提盖" }, d: { en: "Right hand only, in every shot.", zh: "全片只用右手。" } },
+      { img: "assets/tvc/k5.webp", t: { en: "Lift", zh: "拿起" }, d: { en: "This frame is also the first frame of the Dreamina demo.", zh: "这一帧也是后面 Dreamina 演示的首帧。" } },
+      { img: "assets/tvc/k6.webp", t: { en: "Spray", zh: "喷香" }, d: { en: "And this is its last frame.", zh: "这一帧就是演示的尾帧。" } },
+      { img: "assets/tvc/k7.webp", t: { en: "Set down", zh: "放下" }, d: { en: "The bottle goes back, the light falls.", zh: "瓶子放回原处，画面暗下来。" } }
+    ],
+    rules: [
+      { t: { en: "Chained keyframes", zh: "关键帧串联" }, d: { en: "Each shot's last frame is the next shot's first frame.", zh: "每个镜头的尾帧就是下一个镜头的首帧。" } },
+      { t: { en: "One light", zh: "同一个光源" }, d: { en: "Warm backlight from the upper left in every frame.", zh: "每一帧都是左后上方的暖色逆光。" } },
+      { t: { en: "Locked props", zh: "道具状态对齐" }, d: { en: "Same look, right hand only, cap position tracked frame to frame.", zh: "同一套造型，只用右手，瓶盖位置逐帧对齐。" } },
+      { t: { en: "Cut on the beat", zh: "卡在鼓点上" }, d: { en: "120 BPM: the first hit lands on the 18s hard cut, the bar on the 20s switch.", zh: "120 BPM：第一个鼓点落在 18 秒硬切，小节第一拍落在 20 秒切换。" } }
+    ],
+    made: [
+      { k: { en: "Hook, 0–20s", zh: "Hook，0–20 秒" }, v: { en: "Keyframes and shots generated in PopReels, first-and-last-frame mode", zh: "关键帧和镜头由 PopReels 生成，首尾帧模式" } },
+      { k: { en: "Demo, 20–27s", zh: "演示，20–27 秒" }, v: { en: "Real screen recording of Dreamina, sped up", zh: "Dreamina 真实操作录屏，加速处理" } },
+      { k: { en: "Result, 23–30s", zh: "结果，23–30 秒" }, v: { en: "Real Dreamina output from two frames, no prompt", zh: "Dreamina 真实生成，只用两帧，没有提示词" } },
+      { k: { en: "Edit & sound", zh: "剪辑与声音" }, v: { en: "DaVinci Resolve; licensed stock music; AI voice-over", zh: "DaVinci Resolve；可商用配乐；AI 配音" } }
+    ]
+  },
 
   /* ---------- Ember Protocol ---------- */
   ember: {
