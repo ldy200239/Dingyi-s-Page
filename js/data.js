@@ -130,6 +130,26 @@ window.SITE = {
       cover: "assets/tvc/card.webp",
       pixel: "assets/tvc/card.webp",
       peek: ["assets/tvc/k2b.webp", "assets/tvc/k4.webp", "assets/tvc/poster.webp"]
+    },
+    {
+      id: "the-messenger",
+      title: "The Messenger",
+      native: "信使",
+      accent: "#d2353c",
+      kind: { en: "Key art for a micro-drama", zh: "微短剧海报设计" },
+      line: {
+        en: "Four posters for a Long March micro-drama: the same red title, told four ways.",
+        zh: "为一部长征题材微短剧做的四张海报：同一个红色片名，四种讲法。"
+      },
+      meta: [
+        { k: { en: "Role", zh: "职责" }, v: { en: "Poster design", zh: "海报设计" } },
+        { k: { en: "Project", zh: "项目" }, v: { en: "NRTA \u201cLong March: Our Story\u201d micro-drama", zh: "国家广电总局“长征：我们的故事”主题微短剧" } },
+        { k: { en: "Deliverables", zh: "交付" }, v: { en: "4 final posters", zh: "4 张定稿海报" } },
+        { k: { en: "Year", zh: "时间" }, v: { en: "2026", zh: "2026 年" } }
+      ],
+      cover: "assets/messenger/card.webp",
+      pixel: "assets/messenger/card.webp",
+      peek: ["assets/messenger/cast.webp", "assets/messenger/legacy.webp", "assets/messenger/dark.webp"]
     }
   ],
 
@@ -169,6 +189,28 @@ window.SITE = {
       { k: { en: "Demo, 20–27s", zh: "演示，20–27 秒" }, v: { en: "Real screen recording of Dreamina, sped up", zh: "Dreamina 真实操作录屏，加速处理" } },
       { k: { en: "Result, 23–30s", zh: "结果，23–30 秒" }, v: { en: "Real Dreamina output from two frames, no prompt", zh: "Dreamina 真实生成，只用两帧，没有提示词" } },
       { k: { en: "Edit & sound", zh: "剪辑与声音" }, v: { en: "DaVinci Resolve; licensed stock music; AI voice-over", zh: "DaVinci Resolve；可商用配乐；AI 配音" } }
+    ]
+  },
+
+  /* ---------- The Messenger (posters) ---------- */
+  messenger: {
+    hero: "assets/messenger/hero.webp",
+    slogan: "信在 使命在，信传 薪火传",
+    posters: [
+      { img: "assets/messenger/cast.webp", t: { en: "Ensemble", zh: "群像版" },
+        d: { en: "The four leads across the top, the title in red brush strokes, and below them a letter caught on barbed wire. The letter is the story.", zh: "四位主角排在上方，红色笔刷片名居中，下方是挂在铁丝网上的一封信。信就是整个故事。" } },
+      { img: "assets/messenger/legacy.webp", t: { en: "Legacy", zh: "传承版" },
+        d: { en: "Past above, present below: the girl smiles out of the smoke of battle, while two figures look across the river at a modern city.", zh: "上面是过去，下面是现在：女孩在战火硝烟里回头微笑，两个人在河边望向今天的城市。" } },
+      { img: "assets/messenger/dark.webp", t: { en: "Monochrome", zh: "暗色版" },
+        d: { en: "Everything drained to grey so that only the title stays red.", zh: "整张画面压成灰色，只留片名一抹红。" } },
+      { img: "assets/messenger/river.webp", t: { en: "Riverbank", zh: "河边版" },
+        d: { en: "No faces at all. One messenger walks toward the water; the column has already crossed. This one adds the English title.", zh: "没有人脸。一个信使走向河边，队伍已经过了河。这一张加了英文片名。" } }
+    ],
+    notes: [
+      { t: { en: "One title, four moods", zh: "一个片名，四种情绪" }, d: { en: "The red brush title is the anchor that keeps all four in one family.", zh: "红色笔刷片名是锚点，让四张海报看起来是一家人。" } },
+      { t: { en: "The letter", zh: "那封信" }, d: { en: "The prop the drama is named for appears as the one bright object in the ensemble poster.", zh: "片名所指的那封信，是群像版里唯一的亮色物件。" } },
+      { t: { en: "Then and now", zh: "过去与现在" }, d: { en: "Two of the four split the frame in time, matching the slogan about carrying the flame.", zh: "其中两张在时间上切开画面，呼应“信传 薪火传”的标语。" } },
+      { t: { en: "Many versions", zh: "反复打磨" }, d: { en: "The ensemble poster alone went through more than thirty versions of background, costume and layout.", zh: "光是群像版，背景、服装和版式就改了三十多版。" } }
     ]
   },
 

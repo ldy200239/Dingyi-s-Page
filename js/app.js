@@ -290,7 +290,7 @@
       <section class="section wrap" id="works">
         <div class="index__head">
           <h2 class="h2">${t({ en: "All stages", zh: "全部关卡" })}</h2>
-          <p>${t({ en: "Two games, two films, one interface and one ad campaign.", zh: "两款游戏、两部影像、一个交互设计，还有一支广告片。" })}</p>
+          <p>${t({ en: "Two games, two films, one interface, an ad spot and a poster set.", zh: "两款游戏、两部影像、一个交互设计、一支广告片和一组海报。" })}</p>
         </div>
         <div class="rows">
           ${P.map((p, i) => `
@@ -1143,9 +1143,45 @@
   }
 
   /* =========================================================
+     THE MESSENGER (posters)
+     ========================================================= */
+  function messenger() {
+    const p = P[idx("the-messenger")], M = S.messenger;
+    app.innerHTML = `
+      <section class="p-hero">
+        <div class="p-hero__media">${img(M.hero, "The Messenger, riverbank poster detail")}</div>
+        ${heroBody(p, `<a class="btn btn--solid" href="#posters" data-jump data-cursor="open">${t({ en: "See the posters", zh: "查看海报" })}</a>`)}
+      </section>
+
+      <section class="section wrap" id="posters">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "Four ways to carry a letter", zh: "一封信的四种讲法" })}</h2>
+          <p>${t({ en: "A Long March micro-drama built around a letter and the people who carry it. The set ranges from a full cast poster to a quiet one with no faces at all. Click any poster to scroll through it at full size.", zh: "这是一部长征题材的微短剧，故事围绕一封信和送信的人展开。这一组从完整的群像版，一直做到一张人脸都没有的安静版本。点开任意一张，可以原尺寸滚动查看。" })}</p>
+        </div>
+        <div class="msg-grid">
+          ${M.posters.map((x, i) => `
+            <figure>
+              <button class="frame" data-zoom="${x.img}" data-group="msg"${capAttr(x.t)} data-cursor="zoom" aria-label="${x.t.en}">${img(x.img, x.t.en)}</button>
+              <figcaption class="cap"><span class="pix">${num(i)}</span><b>${t(x.t)}</b><span>${t(x.d)}</span></figcaption>
+            </figure>`).join("")}
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="msg-slogan">
+          <p class="msg-slogan__line" lang="zh-CN">${M.slogan}</p>
+          <ul class="tvc-rules">${M.notes.map((r) => `<li><b>${t(r.t)}</b><span>${t(r.d)}</span></li>`).join("")}</ul>
+        </div>
+      </section>
+      ${nextBlock(p)}`;
+    bindZoom(app);
+    $$("[data-jump]", app).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); scrollToEl(document.getElementById("posters")); }));
+  }
+
+  /* =========================================================
      Router
      ========================================================= */
-  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero, "stills-to-cinema": tvc };
+  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero, "stills-to-cinema": tvc, "the-messenger": messenger };
   let firstLoad = true;
   let busy = false, queued = null, pendingScroll = null;
 
