@@ -548,7 +548,7 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
 .tvc-poster > .frame { aspect-ratio: 9 / 16; max-height: 88svh; justify-self: center; width: 100%; max-width: 560px; }
 .tvc-poster__text { display: grid; gap: clamp(24px, 3vw, 40px); align-content: start; }
 .tvc-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
-.tvc-rules li { display: grid; gap: 4px; padding-top: 12px; border-top: 2px solid var(--accent); }
+.tvc-rules li { display: grid; gap: 4px; align-content: start; padding-top: 12px; border-top: 2px solid var(--accent); }
 .tvc-rules span { color: var(--dim); font-size: 14px; line-height: 1.4; }
 .tvc-make { align-items: center; }
 .tvc-make > .frame { aspect-ratio: 1200 / 1692; max-height: 80svh; width: auto; justify-self: center; }
@@ -571,7 +571,8 @@ html[lang="zh"] .about__say { font-weight: 600; line-height: 1.35; letter-spacin
 .msg-grid .cap b { font-stretch: 115%; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
 .msg-grid .cap > span:not(.pix) { color: var(--dim); font-size: 14px; line-height: 1.45; }
 .msg-slogan { display: grid; gap: clamp(28px, 4vw, 56px); }
-.msg-slogan__line { margin: 0; font-size: clamp(1.8rem, 4.6vw, 4.4rem); font-weight: 800; letter-spacing: .08em; color: var(--accent); line-height: 1.2; }
+.msg-slogan__line { margin: 0; max-width: 24ch; font-size: clamp(1.8rem, 4.6vw, 4.4rem); font-weight: 800; letter-spacing: .02em; color: var(--accent); line-height: 1.2; }
+html[lang="zh"] .msg-slogan__line { letter-spacing: .04em; max-width: none; font-size: clamp(1.6rem, 4vw, 3.8rem); }
 .msg-slogan .tvc-rules { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 980px) {
   .msg-grid, .msg-slogan .tvc-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }

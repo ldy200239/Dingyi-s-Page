@@ -1169,7 +1169,7 @@
 
       <section class="section wrap">
         <div class="msg-slogan">
-          <p class="msg-slogan__line" lang="zh-CN">${M.slogan}</p>
+          <p class="msg-slogan__line">${t(M.slogan)}</p>
           <ul class="tvc-rules">${M.notes.map((r) => `<li><b>${t(r.t)}</b><span>${t(r.d)}</span></li>`).join("")}</ul>
         </div>
       </section>

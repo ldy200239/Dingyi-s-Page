@@ -195,7 +195,7 @@ window.SITE = {
   /* ---------- The Messenger (posters) ---------- */
   messenger: {
     hero: "assets/messenger/hero.webp",
-    slogan: "信在 使命在，信传 薪火传",
+    slogan: { en: "While the letter lives, so does the mission. Pass on the letter, pass on the flame.", zh: "信在　使命在，信传　薪火传" },
     posters: [
       { img: "assets/messenger/cast.webp", t: { en: "Ensemble", zh: "群像版" },
         d: { en: "The four leads across the top, the title in red brush strokes, and below them a letter caught on barbed wire. The letter is the story.", zh: "四位主角排在上方，红色笔刷片名居中，下方是挂在铁丝网上的一封信。信就是整个故事。" } },
