@@ -132,6 +132,25 @@ window.SITE = {
       peek: ["assets/tvc/k2b.webp", "assets/tvc/k4.webp", "assets/tvc/poster.webp"]
     },
     {
+      id: "plan-to-room",
+      title: "Plan to Room",
+      native: "AI 空间设计宣传片",
+      accent: "#86d0b8",
+      kind: { en: "Promo film, three cuts", zh: "宣传片，三个版本" },
+      line: {
+        en: "A promo for an AI interior design tool, cut three ways: a reading corner, one home for three lives, and the full feature tour.",
+        zh: "为一款 AI 室内设计工具做的宣传片，剪了三个版本：一个阅读角、同一套房的三种生活、完整的功能全览。"
+      },
+      meta: [
+        { k: { en: "Role", zh: "职责" }, v: { en: "Solo: concept, script, edit", zh: "独立完成：创意、脚本、剪辑" } },
+        { k: { en: "Format", zh: "规格" }, v: { en: "Three 16:9 cuts, 27 to 47 seconds", zh: "三个 16:9 版本，27 到 47 秒" } },
+        { k: { en: "Context", zh: "背景" }, v: { en: "Take-home test, Dec 2026", zh: "笔试作品，2026 年 12 月" } }
+      ],
+      cover: "assets/rooms/card_a.webp",
+      pixel: "assets/rooms/card_a.webp",
+      peek: ["assets/rooms/plans.webp", "assets/rooms/peek1.webp", "assets/rooms/peek3.webp"]
+    },
+    {
       id: "the-messenger",
       title: "The Messenger",
       native: "信使",
@@ -189,6 +208,68 @@ window.SITE = {
       { k: { en: "Demo, 20–27s", zh: "演示，20–27 秒" }, v: { en: "Real screen recording of Dreamina, sped up", zh: "Dreamina 真实操作录屏，加速处理" } },
       { k: { en: "Result, 23–30s", zh: "结果，23–30 秒" }, v: { en: "Real Dreamina output from two frames, no prompt", zh: "Dreamina 真实生成，只用两帧，没有提示词" } },
       { k: { en: "Edit & sound", zh: "剪辑与声音" }, v: { en: "DaVinci Resolve; licensed stock music; AI voice-over", zh: "DaVinci Resolve；可商用配乐；AI 配音" } }
+    ]
+  },
+
+  /* ---------- Plan to Room (three cuts of one promo) ---------- */
+  rooms: {
+    hero: "assets/rooms/hero.mp4",
+    heroPoster: "assets/rooms/hero_poster.webp",
+    cuts: [
+      {
+        key: "A", src: "assets/rooms/a.mp4", still: "assets/rooms/card_a.webp", len: "0:27",
+        t: { en: "By the Window", zh: "窗边" },
+        look: { en: "Bright", zh: "明亮" },
+        d: { en: "It starts from one wish, to read by the window, and builds the room around it: floor plan, 3D model, a sofa moved aside, then a lamp at night.", zh: "从一个愿望开始：想在窗边看书。然后围绕它把房间做出来：户型图、3D 模型、挪开的沙发，最后是夜里亮起的一盏灯。" },
+        ch: [
+          { s: 0, img: "assets/rooms/ch/a0.webp", t: { en: "A question", zh: "一个问题" } },
+          { s: 5, img: "assets/rooms/ch/a1.webp", t: { en: "By the window", zh: "在窗边" } },
+          { s: 7, img: "assets/rooms/ch/a2.webp", t: { en: "Plan to model", zh: "户型到模型" } },
+          { s: 14, img: "assets/rooms/ch/a3.webp", t: { en: "Make room to read", zh: "腾个阅读角" } },
+          { s: 22, img: "assets/rooms/ch/a4.webp", t: { en: "Lamp on", zh: "开盏灯" } }
+        ]
+      },
+      {
+        key: "B", src: "assets/rooms/b.mp4", still: "assets/rooms/card_b.webp", len: "0:30",
+        t: { en: "One Home, Three Lives", zh: "同一套户型，三种生活" },
+        look: { en: "Dark and gold", zh: "黑金" },
+        d: { en: "The same floor plan, laid out for one person, for a couple and for a family of three, then all three side by side.", zh: "同一套户型，分别布置给一个人、两个人和一家三口，最后三种布局并排放在一起。" },
+        ch: [
+          { s: 0, img: "assets/rooms/ch/b0.webp", t: { en: "One floor plan", zh: "同一套户型" } },
+          { s: 2, img: "assets/rooms/ch/b1.webp", t: { en: "Living alone", zh: "一个人住" } },
+          { s: 10, img: "assets/rooms/ch/b2.webp", t: { en: "Two of us", zh: "两个人住" } },
+          { s: 18, img: "assets/rooms/ch/b3.webp", t: { en: "Family of three", zh: "一家三口" } },
+          { s: 26, img: "assets/rooms/ch/b4.webp", t: { en: "Side by side", zh: "三种并排" } }
+        ]
+      },
+      {
+        key: "C", src: "assets/rooms/c.mp4", still: "assets/rooms/card_c.webp", len: "0:47",
+        t: { en: "Feature Tour", zh: "功能全览" },
+        look: { en: "Dark and gold", zh: "黑金" },
+        d: { en: "Every step in one take: draw the plan, start from a bare shell, swap single pieces, fit out each room, render, then fix the light.", zh: "一条片子走完全部步骤：画户型、从毛坯开始、局部替换、逐个房间布置、出效果图，最后调光影。" },
+        ch: [
+          { s: 0, img: "assets/rooms/ch/c0.webp", t: { en: "Floor plan", zh: "户型设计" } },
+          { s: 4, img: "assets/rooms/ch/c1.webp", t: { en: "Bare shell", zh: "毛坯房" } },
+          { s: 8, img: "assets/rooms/ch/c2.webp", t: { en: "Swap one thing", zh: "局部替换" } },
+          { s: 18, img: "assets/rooms/ch/c3.webp", t: { en: "Room by room", zh: "逐个房间" } },
+          { s: 32, img: "assets/rooms/ch/c4.webp", t: { en: "Render", zh: "生成效果图" } },
+          { s: 37, img: "assets/rooms/ch/c5.webp", t: { en: "Light", zh: "光影优化" } },
+          { s: 42, img: "assets/rooms/ch/c6.webp", t: { en: "Whole home", zh: "整套户型" } }
+        ]
+      }
+    ],
+    scripts: [
+      { v: "v1", t: { en: "One line, the room changes", zh: "一句话，空间就变了" }, d: { en: "Type a line and the same room changes: bare shell, sunset, new style, new sofa.", zh: "打一句话，同一个房间就变一次：毛坯、夕阳、换风格、换沙发。" } },
+      { v: "v2", t: { en: "From a city to a home", zh: "从一座城，到一个家" }, d: { en: "Dive from a night city into one window, then pull back as every window lights up.", zh: "从夜晚的城市俯冲进一扇窗，最后拉回城市，万家灯火一扇扇亮起。" } },
+      { v: "v3", t: { en: "Just one sentence", zh: "只需一句话" }, d: { en: "Built on a shot-by-shot breakdown of a reference launch film: bright frames for ideas, dark frames for generating.", zh: "逐镜拆解一支参考发布片后写成：白底讲概念，黑底演生成。" } }
+    ],
+    motion: [
+      { img: "assets/rooms/proc/m1.webp", t: { en: "The turn", zh: "转折句" } },
+      { img: "assets/rooms/proc/m2.webp", t: { en: "Prompt bar", zh: "输入条" } },
+      { img: "assets/rooms/proc/m3.webp", t: { en: "A line of light", zh: "一道光线" } },
+      { img: "assets/rooms/proc/m4.webp", t: { en: "Generating", zh: "生成中" } },
+      { img: "assets/rooms/proc/m5.webp", t: { en: "Result cards", zh: "结果卡片" } },
+      { img: "assets/rooms/proc/m6.webp", t: { en: "One sentence", zh: "只需一句话" } }
     ]
   },
 

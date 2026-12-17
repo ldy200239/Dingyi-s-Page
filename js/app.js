@@ -290,7 +290,7 @@
       <section class="section wrap" id="works">
         <div class="index__head">
           <h2 class="h2">${t({ en: "All stages", zh: "全部关卡" })}</h2>
-          <p>${t({ en: "Two games, two films, one interface, an ad spot and a poster set.", zh: "两款游戏、两部影像、一个交互设计、一支广告片和一组海报。" })}</p>
+          <p>${t({ en: "Two games, two films, one interface, two promo films and a poster set.", zh: "两款游戏、两部影像、一个交互设计、两支宣传片和一组海报。" })}</p>
         </div>
         <div class="rows">
           ${P.map((p, i) => `
@@ -1143,6 +1143,151 @@
   }
 
   /* =========================================================
+     PLAN TO ROOM (three cuts of one promo)
+     ========================================================= */
+  function rooms() {
+    const p = P[idx("plan-to-room")], R = S.rooms;
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    app.innerHTML = `
+      <section class="p-hero">
+        <div class="p-hero__media"><video data-auto muted loop playsinline preload="auto" poster="${R.heroPoster}" aria-hidden="true"><source src="${R.hero}" type="video/mp4"></video></div>
+        ${heroBody(p, `<a class="btn btn--solid" href="#cuts" data-jump data-cursor="play">${I.play}${t({ en: "Watch the three cuts", zh: "观看三个版本" })}</a>`)}
+      </section>
+
+      <section class="section wrap" id="cuts">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "One brief, three cuts", zh: "一个需求，三个版本" })}</h2>
+          <p>${t({ en: "Pick a cut. The chapters under the player jump straight to each part.", zh: "选一个版本。播放器下方的章节可以直接跳到对应片段。" })}</p>
+        </div>
+        <div class="rm-cuts">
+          <div class="rm-player">
+            <video controls muted playsinline preload="metadata" aria-label="Promo film"></video>
+          </div>
+          <div class="rm-tabs" role="tablist" aria-label="Cuts">
+            ${R.cuts.map((c, i) => `
+              <button role="tab" aria-selected="${i === 0}" data-i="${i}" data-cursor="play">
+                <span class="frame">${img(c.still, c.t.en)}</span>
+                <span class="rm-tabs__key pix">${c.key}</span>
+                <span class="rm-tabs__t">${t(c.t)}</span>
+                <span class="rm-tabs__m">${t(c.look)} <span class="pix">${c.len}</span></span>
+              </button>`).join("")}
+          </div>
+          <div class="rm-info">
+            <span class="pix rm-info__key"></span>
+            <b class="rm-info__t"></b>
+            <p class="rm-info__d"></p>
+          </div>
+          <ol class="rm-ch" aria-label="Chapters"></ol>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "From brief to cut", zh: "从需求到成片" })}</h2>
+        </div>
+        <ol class="rm-steps">
+          <li>
+            <span class="pix">01</span>
+            <div><b>${t({ en: "The brief", zh: "需求" })}</b>
+              <p>${t({ en: "A short promo for the tool's AI features. No footage and no reference film came with it.", zh: "为这款工具的 AI 功能做一支短宣传片。没有提供素材，也没有参考片。" })}</p></div>
+          </li>
+          <li>
+            <span class="pix">02</span>
+            <div><b>${t({ en: "Three script directions", zh: "三版脚本方向" })}</b>
+              <ul class="rm-scripts">${R.scripts.map((s) => `<li><span class="pix">${s.v}</span><b>${t(s.t)}</b><span>${t(s.d)}</span></li>`).join("")}</ul></div>
+          </li>
+          <li>
+            <span class="pix">03</span>
+            <div><b>${t({ en: "Motion prototype", zh: "动效原型" })}</b>
+              <p>${t({ en: "The v3 interface built as code-driven animation before any footage existed: a prompt bar, a line of light that draws the frame, result cards.", zh: "在还没有任何画面素材时，先用代码动画把 v3 的界面做出来：输入条、描出画框的光线、结果卡片。" })}</p>
+              <div class="rm-strip">${R.motion.map((m) => `<figure><button class="frame" data-zoom="${m.img}" data-group="rmm"${capAttr(m.t)} data-cursor="zoom" aria-label="${m.t.en}">${img(m.img, m.t.en)}</button><figcaption>${t(m.t)}</figcaption></figure>`).join("")}</div></div>
+          </li>
+          <li>
+            <span class="pix">04</span>
+            <div><b>${t({ en: "Three cuts", zh: "三个成片" })}</b>
+              <p>${t({ en: "The finished cuts leave the mock interface out and show the tool's real output: a floor plan becomes a 3D model, then a room someone lives in.", zh: "成片没有用模拟界面，而是直接展示工具真实生成的画面：户型图变成 3D 模型，再变成有人生活的房间。" })}</p></div>
+          </li>
+        </ol>
+        <p class="dim" style="margin:32px 0 0;font-size:13px">${t({ en: "Take-home test for a job application. Brand names and logos have been removed.", zh: "求职笔试作品，已去掉品牌名称和标志。" })}</p>
+      </section>
+      ${nextBlock(p)}`;
+    autoVideos(app);
+    bindZoom(app);
+    $$("[data-jump]", app).forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToEl(document.getElementById("cuts"));
+      setTimeout(() => { const pr = video.play(); pr && pr.catch(() => {}); }, 900);
+    }));
+
+    const tabs = $$(".rm-tabs button", app);
+    const video = $(".rm-player video", app);
+    const keyEl = $(".rm-info__key", app), tEl = $(".rm-info__t", app), dEl = $(".rm-info__d", app);
+    const list = $(".rm-ch", app);
+    let cur = 0, active = -1, visible = false, touched = false;
+
+    function load(i, play) {
+      cur = i;
+      const c = R.cuts[i];
+      tabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+      keyEl.innerHTML = `${t({ en: "Cut", zh: "版本" })} ${c.key} <span>${c.len}</span>`;
+      tEl.innerHTML = t(c.t);
+      dEl.innerHTML = t(c.d);
+      video.poster = c.still;
+      video.src = c.src;
+      active = -1;
+      list.innerHTML = c.ch.map((h, j) => `
+        <li><button data-j="${j}" data-cursor="play">
+          <span class="frame">${img(h.img, "")}<i class="bar"></i></span>
+          <span class="pix">${fmt(h.s)}</span>
+          <span class="rm-ch__t">${t(h.t)}</span>
+        </button></li>`).join("");
+      $$("button", list).forEach((b) => b.addEventListener("click", () => {
+        touched = true;
+        video.currentTime = c.ch[+b.dataset.j].s + 0.05;
+        const pr = video.play(); pr && pr.catch(() => {});
+      }));
+      if (play || visible) { const pr = video.play(); pr && pr.catch(() => {}); }
+    }
+    function mark() {
+      const c = R.cuts[cur], tt = video.currentTime;
+      let k = 0;
+      c.ch.forEach((h, j) => { if (tt >= h.s) k = j; });
+      const items = $$("li", list);
+      if (k !== active) {
+        active = k;
+        items.forEach((li, j) => li.classList.toggle("on", j === k));
+      }
+      const end = k + 1 < c.ch.length ? c.ch[k + 1].s : (video.duration || tt);
+      const bar = items[k] && $(".bar", items[k]);
+      if (bar) bar.style.width = Math.min(100, ((tt - c.ch[k].s) / Math.max(0.1, end - c.ch[k].s)) * 100) + "%";
+    }
+    video.addEventListener("timeupdate", mark);
+    video.addEventListener("ended", () => { if (!touched) load((cur + 1) % R.cuts.length, true); });
+    video.addEventListener("play", () => { if (!video.muted) touched = true; });
+    video.addEventListener("volumechange", () => { if (!video.muted) touched = true; });
+
+    tabs.forEach((b, i) => {
+      b.addEventListener("click", () => { touched = true; load(i, true); });
+      b.addEventListener("keydown", (e) => {
+        let n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        if (n !== null) { e.preventDefault(); tabs[n].focus(); touched = true; load(n, true); }
+      });
+    });
+
+    // muted preview while the player is on screen; sound comes from the player's own controls
+    const obs = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && video.paused && !touched) { const pr = video.play(); pr && pr.catch(() => {}); }
+      else if (!visible && !video.paused) video.pause();
+    }, { threshold: 0.35 });
+    obs.observe(video);
+    onCleanup(() => { obs.disconnect(); video.pause(); video.removeAttribute("src"); video.load(); });
+    load(0, false);
+  }
+
+  /* =========================================================
      THE MESSENGER (posters)
      ========================================================= */
   function messenger() {
@@ -1181,7 +1326,7 @@
   /* =========================================================
      Router
      ========================================================= */
-  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero, "stills-to-cinema": tvc, "the-messenger": messenger };
+  const routes = { "": home, "ember-protocol": ember, "gemini-afterlife": gemini, "can-world": canworld, "blind-loop": blindloop, "aero-guide": aero, "stills-to-cinema": tvc, "plan-to-room": rooms, "the-messenger": messenger };
   let firstLoad = true;
   let busy = false, queued = null, pendingScroll = null;
 
