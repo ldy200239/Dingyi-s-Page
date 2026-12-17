@@ -125,6 +125,7 @@ window.SITE = {
         { k: { en: "Role", zh: "职责" }, v: { en: "Solo: concept, script, AI generation, edit, poster", zh: "独立完成：创意、脚本、AI 生成、剪辑、海报" } },
         { k: { en: "Tools", zh: "工具" }, v: { en: "Dreamina (Seedance 1.5 Pro), PopReels, DaVinci Resolve", zh: "Dreamina（Seedance 1.5 Pro）、PopReels、DaVinci Resolve" } },
         { k: { en: "Format", zh: "规格" }, v: { en: "30s 16:9 film + 9:16 poster", zh: "30 秒 16:9 成片 + 9:16 海报" } },
+        { k: { en: "Tools", zh: "工具" }, v: { en: "Blender (Cycles), HTML motion graphics, FFmpeg", zh: "Blender（Cycles）、HTML 动效、FFmpeg" } },
         { k: { en: "Context", zh: "背景" }, v: { en: "Take-home test, Dec 2026", zh: "笔试作品，2026 年 12 月" } }
       ],
       cover: "assets/tvc/card.webp",
@@ -144,6 +145,7 @@ window.SITE = {
       meta: [
         { k: { en: "Role", zh: "职责" }, v: { en: "Solo: concept, script, edit", zh: "独立完成：创意、脚本、剪辑" } },
         { k: { en: "Format", zh: "规格" }, v: { en: "Three 16:9 cuts, 27 to 47 seconds", zh: "三个 16:9 版本，27 到 47 秒" } },
+        { k: { en: "Tools", zh: "工具" }, v: { en: "Blender (Cycles), HTML motion graphics, FFmpeg", zh: "Blender（Cycles）、HTML 动效、FFmpeg" } },
         { k: { en: "Context", zh: "背景" }, v: { en: "Take-home test, Dec 2026", zh: "笔试作品，2026 年 12 月" } }
       ],
       cover: "assets/rooms/card_a.webp",
@@ -215,6 +217,55 @@ window.SITE = {
   rooms: {
     hero: "assets/rooms/hero.mp4",
     heroPoster: "assets/rooms/hero_poster.webp",
+    make: [
+      {
+        t: { en: "White model first", zh: "先做白模" },
+        p: { en: "The whole apartment was built in Blender from a reference floor plan and kept as a white model until the rooms, sizes and sightlines worked. Cut A puts this step on screen: a blue scan line turns the white model into finished materials.", zh: "整套房子在 Blender 里按参考户型搭建，先保持白模，直到房间、尺寸和视线都对了再上材质。A 版直接把这一步放进了片子：一道蓝色扫描线扫过，白模变成成品材质。" },
+        imgs: [
+          ["assets/rooms/make/w1.webp", { en: "Walls", zh: "墙体" }],
+          ["assets/rooms/make/w2.webp", { en: "Furniture as blocks", zh: "家具白模" }],
+          ["assets/rooms/make/w3.webp", { en: "Scan line adds materials", zh: "扫描线上材质" }],
+          ["assets/rooms/make/w4.webp", { en: "Finished", zh: "成品" }]
+        ]
+      },
+      {
+        t: { en: "Same camera, before and after", zh: "同一机位，前后对照" },
+        p: { en: "For the reading corner, the chaise folds away and a chair, shelf and floor lamp move in. Each state is rendered from the same camera, and so are day and night, so the edit can dissolve straight between them.", zh: "阅读角这一段：沙发贵妃位收起，扶手椅、书架和落地灯搬进来。每个状态都从同一机位渲染，白天和夜晚也是，剪辑时可以直接叠化。" },
+        imgs: [
+          ["assets/rooms/make/before.webp", { en: "Before", zh: "改造前" }],
+          ["assets/rooms/make/after.webp", { en: "Reading corner", zh: "阅读角" }],
+          ["assets/rooms/make/night.webp", { en: "Night", zh: "入夜" }]
+        ]
+      },
+      {
+        t: { en: "One floor plan, three ways to live", zh: "一套户型，三种住法" },
+        p: { en: "For cuts B and C the same apartment was furnished three times. Nobody appears on screen, so only big pieces change: the small room goes from gym to shared study to nursery, and the living room clears for a play mat.", zh: "B 和 C 把同一套房布置了三遍。画面里不出现人，所以只换大件：小房间从健身房变成双人书房，再变成婴儿房；客厅也腾出地面铺上爬行垫。" },
+        square: true,
+        imgs: [
+          ["assets/rooms/make/lay1.webp", { en: "Living alone", zh: "一个人住" }],
+          ["assets/rooms/make/lay2.webp", { en: "Two of us", zh: "两个人住" }],
+          ["assets/rooms/make/lay3.webp", { en: "Family of three", zh: "一家三口" }]
+        ]
+      },
+      {
+        t: { en: "Grey previs, then the real render", zh: "先灰模预演，再正式渲染" },
+        p: { en: "Camera moves were blocked out in a fast grey previs first. A room was only rendered for real once its move worked.", zh: "运镜先用灰模快速预演，走位定下来之后才正式渲染。" },
+        pairs: [
+          ["assets/rooms/make/pv_gym.webp", "assets/rooms/make/rn_gym.webp", { en: "Gym", zh: "健身房" }],
+          ["assets/rooms/make/pv_desk.webp", "assets/rooms/make/rn_desk.webp", { en: "Shared study", zh: "双人书房" }],
+          ["assets/rooms/make/pv_crib.webp", "assets/rooms/make/rn_crib.webp", { en: "Nursery", zh: "婴儿房" }],
+          ["assets/rooms/make/pv_slide.webp", "assets/rooms/make/rn_slide.webp", { en: "Play room", zh: "游戏房" }]
+        ]
+      }
+    ],
+    credits: [
+      ["Jimmy sectional sofa", "BertO"], ["Poliform_Bed", "Alexis Ramos"], ["Single wooden bed", "franckross"],
+      ["IKEA Flexa Single Bed", "alpaca."], ["Bedside Andrea", "Digital_MHC"], ["Table Lamp", "gorzi"],
+      ["PBR Floor Lamp (Free Download)", "Justin.Foley"], ["Pendente Mantra 30500", "Homak"], ["Flat Screen Television", "HippoStance"],
+      ["Toilet Suite Kohler Reach 5233A-0", "Mark Stead"], ["Refrigerator - Grey Polished Metal", "Glowbox 3D"], ["Kitchen Sink", "HippoStance"],
+      ["Washing Machine (new)", "nikita.bulgakov"], ["Rattan Bar Stool", "MozzarellaARC"], ["Designer Pouf Ottoman 01", "Raphael Escamilla"],
+      ["Pouffe Table Stool 3D Scan", "grafi"]
+    ],
     kinds: {
       card: { en: "Title card", zh: "文字卡" },
       plan: { en: "Floor plan", zh: "户型图" },

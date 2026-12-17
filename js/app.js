@@ -1182,10 +1182,45 @@
         </div>
       </section>
 
+      <section class="section wrap" id="make">
+        <div class="block-head">
+          <h2 class="h2">${t({ en: "From white model to final cut", zh: "从白模到成片" })}</h2>
+          <p>${t({ en: "All three cuts are renders of one apartment built and lit in Blender. Click any image to see it larger.", zh: "三个版本都来自同一套在 Blender 里搭建、打光的房子。点图片可以放大看。" })}</p>
+        </div>
+        <ol class="rm-make">
+          ${R.make.map((st, i) => `
+            <li>
+              <div class="rm-make__text">
+                <span class="pix">${num(i)}</span>
+                <h3>${t(st.t)}</h3>
+                <p>${t(st.p)}</p>
+              </div>
+              ${st.pairs ? `
+              <div class="rm-pairs">
+                ${st.pairs.map(([a, b, cap]) => `
+                  <figure>
+                    <div>
+                      <button class="frame" data-zoom="${a}" data-group="mk${i}"${capAttr({ en: cap.en + ": previs", zh: cap.zh + "：预演" })} data-cursor="zoom" aria-label="${cap.en} previs">${img(a, cap.en + " previs")}<i>${t({ en: "Previs", zh: "预演" })}</i></button>
+                      <button class="frame" data-zoom="${b}" data-group="mk${i}"${capAttr({ en: cap.en + ": render", zh: cap.zh + "：渲染" })} data-cursor="zoom" aria-label="${cap.en} render">${img(b, cap.en + " render")}<i>${t({ en: "Render", zh: "渲染" })}</i></button>
+                    </div>
+                    <figcaption>${t(cap)}</figcaption>
+                  </figure>`).join("")}
+              </div>` : `
+              <div class="rm-shots${st.square ? " is-sq" : ""}" style="--n:${st.imgs.length}">
+                ${st.imgs.map(([src, cap]) => `
+                  <figure>
+                    <button class="frame" data-zoom="${src}" data-group="mk${i}"${capAttr(cap)} data-cursor="zoom" aria-label="${cap.en}">${img(src, cap.en)}</button>
+                    <figcaption>${t(cap)}</figcaption>
+                  </figure>`).join("")}
+              </div>`}
+            </li>`).join("")}
+        </ol>
+      </section>
+
       <section class="section wrap" id="build">
         <div class="block-head">
           <h2 class="h2">${t({ en: "How each cut is built", zh: "每个版本怎么剪" })}</h2>
-          <p>${t({ en: "All three are cut from the same kinds of shots: floor plans, 3D models and rendered rooms. What changes is the opening, the order and the pace. The bars share one time scale. Click any part to play it.", zh: "三个版本用的是同一类画面：户型图、3D 模型和渲染好的房间。不同的是开头、顺序和节奏。三条时间轴用同一个比例尺，点任意一段就从那里播放。" })}</p>
+          <p>${t({ en: "Same apartment, same kinds of shots: floor plans, 3D models and rendered rooms. What changes is the opening, the order and the pace. The bars share one time scale. Click any part to play it.", zh: "同一套房子，同一类画面：户型图、3D 模型和渲染好的房间。不同的是开头、顺序和节奏。三条时间轴用同一个比例尺，点任意一段就从那里播放。" })}</p>
         </div>
         <ul class="rm-legend" aria-label="Shot types">
           ${Object.keys(R.kinds).map((k) => `<li><i class="k-${k}"></i>${t(R.kinds[k])}</li>`).join("")}
@@ -1212,10 +1247,17 @@
               </dl>
             </div>`).join("")}
         </div>
+        <details class="rm-credits">
+          <summary>${t({ en: "3D model credits", zh: "三维模型署名" })}</summary>
+          <p>${t({ en: "Furniture models under CC BY 4.0, via Sketchfab:", zh: "以下家具模型采用 CC BY 4.0 许可，来自 Sketchfab：" })}</p>
+          <ul>${R.credits.map(([m, a]) => `<li>&ldquo;${m}&rdquo; by ${a}</li>`).join("")}</ul>
+          <p>${t({ en: "Other models, materials and sky maps are CC0 from Poly Haven.", zh: "其余模型、材质和天空环境图来自 Poly Haven，CC0 许可。" })}</p>
+        </details>
         <p class="dim" style="margin:32px 0 0;font-size:13px">${t({ en: "Take-home test for a job application. Brand names and logos have been removed.", zh: "求职笔试作品，已去掉品牌名称和标志。" })}</p>
       </section>
       ${nextBlock(p)}`;
     autoVideos(app);
+    bindZoom(app);
     $$("[data-jump]", app).forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       scrollToEl(document.getElementById("cuts"));
