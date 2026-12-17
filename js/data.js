@@ -215,9 +215,23 @@ window.SITE = {
   rooms: {
     hero: "assets/rooms/hero.mp4",
     heroPoster: "assets/rooms/hero_poster.webp",
+    kinds: {
+      card: { en: "Title card", zh: "文字卡" },
+      plan: { en: "Floor plan", zh: "户型图" },
+      model: { en: "3D model", zh: "3D 模型" },
+      room: { en: "Room", zh: "房间" },
+      light: { en: "Render and light", zh: "渲染与光影" }
+    },
     cuts: [
       {
         key: "A", src: "assets/rooms/a.mp4", still: "assets/rooms/card_a.webp", len: "0:27",
+        dur: 26.9,
+        seg: [[0, "room"], [5, "card"], [7, "plan"], [8.5, "model"], [14, "room"], [22, "light"]],
+        notes: [
+          { en: "A book on a table and one question: where do you want to read this?", zh: "桌上一本书，一句提问：这本书，想在哪儿读？" },
+          { en: "Give one wish, then build the room around it: plan, model, a reading corner, then night.", zh: "先给一个愿望，再围绕它把房间做出来：户型、模型、阅读角，最后入夜。" },
+          { en: "Short subtitles and one blue title card.", zh: "简短字幕，加一张蓝字标题卡。" }
+        ],
         t: { en: "By the Window", zh: "窗边" },
         look: { en: "Bright", zh: "明亮" },
         d: { en: "It starts from one wish, to read by the window, and builds the room around it: floor plan, 3D model, a sofa moved aside, then a lamp at night.", zh: "从一个愿望开始：想在窗边看书。然后围绕它把房间做出来：户型图、3D 模型、挪开的沙发，最后是夜里亮起的一盏灯。" },
@@ -231,6 +245,13 @@ window.SITE = {
       },
       {
         key: "B", src: "assets/rooms/b.mp4", still: "assets/rooms/card_b.webp", len: "0:30",
+        dur: 30,
+        seg: [[0, "plan"], [2, "card"], [4, "model"], [6, "room"], [10, "card"], [12, "model"], [14, "room"], [18, "card"], [20, "model"], [22, "room"], [26, "model"], [28.5, "plan"]],
+        notes: [
+          { en: "The bare outline of one floor plan.", zh: "一套户型的线稿。" },
+          { en: "The same eight seconds three times, for one, two and three people: number card, plan, rooms. Then all three side by side.", zh: "同样的 8 秒重复三次，分别给一个人、两个人、一家三口：数字卡、户型、房间。最后三套并排。" },
+          { en: "Large numerals as chapter cards, thin gold lines and room labels.", zh: "大号数字做章节卡，配细金线和房间标注。" }
+        ],
         t: { en: "One Home, Three Lives", zh: "同一套户型，三种生活" },
         look: { en: "Dark and gold", zh: "黑金" },
         d: { en: "The same floor plan, laid out for one person, for a couple and for a family of three, then all three side by side.", zh: "同一套户型，分别布置给一个人、两个人和一家三口，最后三种布局并排放在一起。" },
@@ -244,6 +265,13 @@ window.SITE = {
       },
       {
         key: "C", src: "assets/rooms/c.mp4", still: "assets/rooms/card_c.webp", len: "0:47",
+        dur: 46.9,
+        seg: [[0, "plan"], [1, "model"], [4, "room"], [29.5, "model"], [32, "light"], [42, "model"]],
+        notes: [
+          { en: "A floor plan drawn line by line.", zh: "户型图一笔一笔画出来。" },
+          { en: "One feature per part, in working order: plan, bare shell, swaps, each room, render, light. It ends on the whole home from above.", zh: "一段讲一个功能，按操作顺序排：户型、毛坯、局部替换、逐个房间、出图、光影，最后俯拍整套房子收尾。" },
+          { en: "Gold 3D titles that name each feature.", zh: "金色立体字标出每个功能。" }
+        ],
         t: { en: "Feature Tour", zh: "功能全览" },
         look: { en: "Dark and gold", zh: "黑金" },
         d: { en: "Every step in one take: draw the plan, start from a bare shell, swap single pieces, fit out each room, render, then fix the light.", zh: "一条片子走完全部步骤：画户型、从毛坯开始、局部替换、逐个房间布置、出效果图，最后调光影。" },
@@ -257,19 +285,6 @@ window.SITE = {
           { s: 42, img: "assets/rooms/ch/c6.webp", t: { en: "Whole home", zh: "整套户型" } }
         ]
       }
-    ],
-    scripts: [
-      { v: "v1", t: { en: "One line, the room changes", zh: "一句话，空间就变了" }, d: { en: "Type a line and the same room changes: bare shell, sunset, new style, new sofa.", zh: "打一句话，同一个房间就变一次：毛坯、夕阳、换风格、换沙发。" } },
-      { v: "v2", t: { en: "From a city to a home", zh: "从一座城，到一个家" }, d: { en: "Dive from a night city into one window, then pull back as every window lights up.", zh: "从夜晚的城市俯冲进一扇窗，最后拉回城市，万家灯火一扇扇亮起。" } },
-      { v: "v3", t: { en: "Just one sentence", zh: "只需一句话" }, d: { en: "Built on a shot-by-shot breakdown of a reference launch film: bright frames for ideas, dark frames for generating.", zh: "逐镜拆解一支参考发布片后写成：白底讲概念，黑底演生成。" } }
-    ],
-    motion: [
-      { img: "assets/rooms/proc/m1.webp", t: { en: "The turn", zh: "转折句" } },
-      { img: "assets/rooms/proc/m2.webp", t: { en: "Prompt bar", zh: "输入条" } },
-      { img: "assets/rooms/proc/m3.webp", t: { en: "A line of light", zh: "一道光线" } },
-      { img: "assets/rooms/proc/m4.webp", t: { en: "Generating", zh: "生成中" } },
-      { img: "assets/rooms/proc/m5.webp", t: { en: "Result cards", zh: "结果卡片" } },
-      { img: "assets/rooms/proc/m6.webp", t: { en: "One sentence", zh: "只需一句话" } }
     ]
   },
 

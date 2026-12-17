@@ -1148,6 +1148,7 @@
   function rooms() {
     const p = P[idx("plan-to-room")], R = S.rooms;
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    const T = Math.max(...R.cuts.map((c) => c.dur));
     app.innerHTML = `
       <section class="p-hero">
         <div class="p-hero__media"><video data-auto muted loop playsinline preload="auto" poster="${R.heroPoster}" aria-hidden="true"><source src="${R.hero}" type="video/mp4"></video></div>
@@ -1181,38 +1182,40 @@
         </div>
       </section>
 
-      <section class="section wrap">
+      <section class="section wrap" id="build">
         <div class="block-head">
-          <h2 class="h2">${t({ en: "From brief to cut", zh: "从需求到成片" })}</h2>
+          <h2 class="h2">${t({ en: "How each cut is built", zh: "每个版本怎么剪" })}</h2>
+          <p>${t({ en: "All three are cut from the same kinds of shots: floor plans, 3D models and rendered rooms. What changes is the opening, the order and the pace. The bars share one time scale. Click any part to play it.", zh: "三个版本用的是同一类画面：户型图、3D 模型和渲染好的房间。不同的是开头、顺序和节奏。三条时间轴用同一个比例尺，点任意一段就从那里播放。" })}</p>
         </div>
-        <ol class="rm-steps">
-          <li>
-            <span class="pix">01</span>
-            <div><b>${t({ en: "The brief", zh: "需求" })}</b>
-              <p>${t({ en: "A short promo for the tool's AI features. No footage and no reference film came with it.", zh: "为这款工具的 AI 功能做一支短宣传片。没有提供素材，也没有参考片。" })}</p></div>
-          </li>
-          <li>
-            <span class="pix">02</span>
-            <div><b>${t({ en: "Three script directions", zh: "三版脚本方向" })}</b>
-              <ul class="rm-scripts">${R.scripts.map((s) => `<li><span class="pix">${s.v}</span><b>${t(s.t)}</b><span>${t(s.d)}</span></li>`).join("")}</ul></div>
-          </li>
-          <li>
-            <span class="pix">03</span>
-            <div><b>${t({ en: "Motion prototype", zh: "动效原型" })}</b>
-              <p>${t({ en: "The v3 interface built as code-driven animation before any footage existed: a prompt bar, a line of light that draws the frame, result cards.", zh: "在还没有任何画面素材时，先用代码动画把 v3 的界面做出来：输入条、描出画框的光线、结果卡片。" })}</p>
-              <div class="rm-strip">${R.motion.map((m) => `<figure><button class="frame" data-zoom="${m.img}" data-group="rmm"${capAttr(m.t)} data-cursor="zoom" aria-label="${m.t.en}">${img(m.img, m.t.en)}</button><figcaption>${t(m.t)}</figcaption></figure>`).join("")}</div></div>
-          </li>
-          <li>
-            <span class="pix">04</span>
-            <div><b>${t({ en: "Three cuts", zh: "三个成片" })}</b>
-              <p>${t({ en: "The finished cuts leave the mock interface out and show the tool's real output: a floor plan becomes a 3D model, then a room someone lives in.", zh: "成片没有用模拟界面，而是直接展示工具真实生成的画面：户型图变成 3D 模型，再变成有人生活的房间。" })}</p></div>
-          </li>
-        </ol>
+        <ul class="rm-legend" aria-label="Shot types">
+          ${Object.keys(R.kinds).map((k) => `<li><i class="k-${k}"></i>${t(R.kinds[k])}</li>`).join("")}
+        </ul>
+        <div class="rm-map">
+          <div class="rm-axis" aria-hidden="true">${[0, 10, 20, 30, 40].map((x) => `<span style="left:${(x / T) * 100}%">${x}s</span>`).join("")}</div>
+          ${R.cuts.map((c, i) => `
+            <div class="rm-row" data-i="${i}">
+              <button class="rm-row__head" data-play="${i}" data-at="0" data-cursor="play">
+                <span class="pix">${c.key}</span><b>${t(c.t)}</b><span class="pix dim">${c.len}</span>
+              </button>
+              <div class="rm-tl"><div class="rm-tl__in">
+                <div class="rm-marks">${c.ch.map((h, j) => {
+                  const end = j + 2 < c.ch.length ? c.ch[j + 2].s : c.dur;
+                  return `<button class="${j % 2 ? "lo" : "hi"}" data-play="${i}" data-at="${h.s}" style="left:${(h.s / T) * 100}%;width:${((end - h.s) / T) * 100}%" data-cursor="play"><span>${t(h.t)}</span></button>`;
+                }).join("")}</div>
+                <div class="rm-bar">${c.seg.map(([s0, k], j) => {
+                  const end = j + 1 < c.seg.length ? c.seg[j + 1][0] : c.dur;
+                  return `<i class="k-${k}" data-play="${i}" data-at="${s0}" data-tip-en="${R.kinds[k].en} ${fmt(s0)}" data-tip-zh="${R.kinds[k].zh} ${fmt(s0)}" style="left:${(s0 / T) * 100}%;width:${((end - s0) / T) * 100}%"></i>`;
+                }).join("")}<b class="rm-head" aria-hidden="true"></b></div>
+              </div></div>
+              <dl class="rm-notes">
+                ${[{ en: "Opens with", zh: "开头" }, { en: "Built as", zh: "结构" }, { en: "Words on screen", zh: "画面文字" }].map((l, j) => `<div><dt>${t(l)}</dt><dd>${t(c.notes[j])}</dd></div>`).join("")}
+              </dl>
+            </div>`).join("")}
+        </div>
         <p class="dim" style="margin:32px 0 0;font-size:13px">${t({ en: "Take-home test for a job application. Brand names and logos have been removed.", zh: "求职笔试作品，已去掉品牌名称和标志。" })}</p>
       </section>
       ${nextBlock(p)}`;
     autoVideos(app);
-    bindZoom(app);
     $$("[data-jump]", app).forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       scrollToEl(document.getElementById("cuts"));
@@ -1229,6 +1232,8 @@
       cur = i;
       const c = R.cuts[i];
       tabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+      rows.forEach((r, j) => r.classList.toggle("on", j === i));
+      heads[i].style.left = "0%";
       keyEl.innerHTML = `${t({ en: "Cut", zh: "版本" })} ${c.key} <span>${c.len}</span>`;
       tEl.innerHTML = t(c.t);
       dEl.innerHTML = t(c.d);
@@ -1248,8 +1253,10 @@
       }));
       if (play || visible) { const pr = video.play(); pr && pr.catch(() => {}); }
     }
+    const rows = $$(".rm-row", app), heads = $$(".rm-head", app);
     function mark() {
       const c = R.cuts[cur], tt = video.currentTime;
+      heads[cur].style.left = (Math.min(tt, c.dur) / T) * 100 + "%";
       let k = 0;
       c.ch.forEach((h, j) => { if (tt >= h.s) k = j; });
       const items = $$("li", list);
@@ -1262,6 +1269,17 @@
       if (bar) bar.style.width = Math.min(100, ((tt - c.ch[k].s) / Math.max(0.1, end - c.ch[k].s)) * 100) + "%";
     }
     video.addEventListener("timeupdate", mark);
+
+    // the structure map plays the chosen part in the player above
+    function playAt(i, at) {
+      touched = true;
+      const go = () => { video.currentTime = at + 0.05; const pr = video.play(); pr && pr.catch(() => {}); };
+      if (i !== cur) { load(i, false); video.addEventListener("loadedmetadata", go, { once: true }); }
+      else go();
+      const box = $(".rm-cuts", app);
+      scrollToY(box.getBoundingClientRect().top + window.scrollY - 90);
+    }
+    $$("[data-play]", app).forEach((el) => el.addEventListener("click", () => playAt(+el.dataset.play, +el.dataset.at)));
     video.addEventListener("ended", () => { if (!touched) load((cur + 1) % R.cuts.length, true); });
     video.addEventListener("play", () => { if (!video.muted) touched = true; });
     video.addEventListener("volumechange", () => { if (!video.muted) touched = true; });
